@@ -1,0 +1,10 @@
+/venv
+/pretrain
+/model
+/web
+/excel
+/database
+# /written
+uninstall.txt
+# *.ipynb
+.env

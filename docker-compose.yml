@@ -1,0 +1,45 @@
+version: "3.1"
+services:
+  # Database
+  db:
+    image: mysql
+    container_name: research_database
+    environment:
+      MYSQL_ROOT_PASSWORD: Chayawut16
+      MYSQL_USER: etunmide007
+      MYSQL_PASSWORD: Chayawut16
+      MYSQL_DATABASE: mydb                 # Create the database on startup
+      TZ: "Asia/Bangkok"
+    volumes: 
+      - ./database:/var/lib/database      # This ensures database data is persistent
+    ports: 
+      - "3306:3306"
+    networks:
+      - royin-networks
+    healthcheck:
+      # test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "etunmide007", "-pChayawut16"]
+      test: mysqladmin ping -h localhost -u etunmide007 -p
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  
+  # PHP Myadmin
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: research_phpmyadmin
+    depends_on:
+      - db
+    environment:
+      PMA_HOST: db
+      MYSQL_ROOT_PASSWORD: Chayawut16
+      UPLOAD_LIMIT: 120M 
+    ports:
+      - "8888:80"
+    volumes:
+      - ./config/php.ini:/usr/local/etc/php/conf.d/php-uploads.ini  # Mount custom PHP config
+    networks:
+      - royin-networks
+
+networks:
+  royin-networks:
+    driver: bridge
